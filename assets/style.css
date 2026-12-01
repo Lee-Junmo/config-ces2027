@@ -180,6 +180,8 @@ img, svg { display: block; }
 /* =================== desktop =================== */
 @media (min-width: 900px) {
   :root { --pad: 80px; }
+  /* The Figma desktop frame is 1440: wider screens get the same 1440 page, centred. */
+  body > header, body > main, .done-page { width: 100%; max-width: 1440px; margin-left: auto; margin-right: auto; }
   .t-display { font-size: 72px; line-height: 76px; }  /* web-display */
 
   .topbar { height: 100px; padding: 32px var(--pad) 28px; }

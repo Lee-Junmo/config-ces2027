@@ -1,0 +1,229 @@
+/* Config · CES 2027 landing — values from the Figma design (2026-12-01).
+   Mobile layout = 420 frames (B1/B3/B4), desktop layout = 1440 frames. Breakpoint 900. */
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('fonts/Switzer-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --surface: #f6f8fb;
+  --text: #020203;
+  --prose: #2c4b65;
+  --muted: #607188;
+  --rule: #b0b8c8;
+  --blue: #337bfa;
+  --focus: #2c4b65;
+  --shadow-dark: rgba(152, 164, 188, 0.26);
+  --pad: 24px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'Switzer', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+img, svg { display: block; }
+
+/* ---------- type (EN/Web styles) ---------- */
+.t-display { font-weight: 700; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }   /* web-display-mobile */
+.t-h1 { font-weight: 700; font-size: 48px; line-height: 56px; letter-spacing: -0.02em; }
+.t-h2 { font-weight: 600; font-size: 32px; line-height: 40px; letter-spacing: -0.01em; }
+.t-body-lg { font-weight: 400; font-size: 20px; line-height: 32px; color: var(--prose); }
+.t-body { font-weight: 400; font-size: 16px; line-height: 26px; color: var(--prose); }
+.t-title-lg { font-weight: 700; font-size: 20px; line-height: 24px; }
+.t-label { font-weight: 500; font-size: 14px; line-height: 20px; }
+.t-label-strong { font-weight: 600; font-size: 14px; line-height: 20px; }
+.muted { color: var(--muted); }
+.prose { color: var(--prose); }
+.ink { color: var(--text); }
+
+/* ---------- top bar ---------- */
+.topbar {
+  height: 80px;
+  padding: 20px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar .logo { width: 138.7px; height: 40px; }
+.icon-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; color: var(--text);
+  /* 44px touch area without moving the icon */
+  padding: 10px; margin: -10px;
+  border-radius: 8px;
+}
+.icon-link svg { width: 24px; height: 24px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px;
+  border-radius: 16px;
+  font: 500 14px/20px 'Switzer', sans-serif;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  white-space: nowrap;
+}
+.btn::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--text); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.btn:hover::after { opacity: .08; }
+.btn-raised {
+  background: var(--surface);
+  border-style: solid; border-color: var(--rule);
+  border-width: 0.9px 0.6px 0.6px 0.9px;
+  box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px #ffffff;
+}
+.btn-accent { background: var(--blue); color: var(--text); }
+.btn-block { width: 100%; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- link (Link · standalone) ---------- */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 14px/20px 'Switzer', sans-serif; color: var(--text);
+  text-decoration: underline; text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.link-arrow svg { width: 20px; height: 20px; }
+
+/* ---------- video (YouTube facade) ---------- */
+.video { display: flex; flex-direction: column; gap: 12px; }
+.player {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 12px; overflow: hidden;
+  background: rgba(176, 184, 200, 0.28);
+}
+.player img, .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.player .play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 16px; border: 0;
+  background: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.player .play svg { width: 24px; height: 24px; }
+.player .placeholder { position: absolute; left: 16px; bottom: 16px; font: 500 14px/20px 'Switzer', sans-serif; color: var(--prose); }
+.caption { display: flex; flex-direction: column; gap: 2px; }
+
+/* ---------- form fields ---------- */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font: 500 14px/20px 'Switzer', sans-serif; color: var(--text); }
+.field input, .field textarea {
+  width: 100%;
+  font: 400 16px/26px 'Switzer', sans-serif; color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--muted); border-radius: 16px;
+  outline: none;
+}
+.field input { height: 48px; padding: 0 12px 0 16px; }
+.field textarea { height: 144px; padding: 14px 16px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.form-error { font: 400 13px/20px 'Switzer', sans-serif; color: #b42318; min-height: 20px; }
+
+/* ---------- link rows (B4) ---------- */
+.rows { border-top: 1px solid var(--rule); }
+.row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 18px 0; border-bottom: 1px solid var(--rule);
+  text-decoration: none; color: var(--text);
+  font: 400 16px/26px 'Switzer', sans-serif;
+}
+.row span { flex: 1; }
+.row svg { width: 24px; height: 24px; flex: none; }
+.row:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* =================== mobile (default) =================== */
+.hero { padding: 32px var(--pad) 24px; display: flex; flex-direction: column; gap: 20px; }
+.cta { padding: 0 var(--pad) 40px; }
+.cta .btn { width: 100%; }
+.rollouts { padding: 0 var(--pad) 48px; }
+.rollouts .rule { height: 1px; background: var(--rule); }
+.rollouts .content { margin-top: 32px; display: flex; flex-direction: column; gap: 24px; }
+.rollouts .head { display: flex; flex-direction: column; gap: 8px; }
+.rollouts .head .t-intro { font-size: 16px; line-height: 26px; }
+.rollouts .header > .link-arrow { display: none; }   /* desktop only (Figma mobile has no link) */
+[hidden] { display: none !important; }
+.videos { display: flex; flex-direction: column; gap: 32px; }
+.videos .v-title { font-weight: 600; font-size: 14px; line-height: 20px; }
+
+.form-page { padding: 32px var(--pad) 0; display: flex; flex-direction: column; gap: 20px; }
+.form-page .intro { display: none; }
+.form-fields { display: flex; flex-direction: column; gap: 20px; }
+.pair { display: flex; flex-direction: column; gap: 20px; }
+.form-error:empty { display: none; }
+.form-actions { padding: 12px 0 8px; }  /* 20 gap + 12 = 32, as in Figma (24 form pad + 8) */
+.form-actions .btn { width: 100%; }
+
+.done-page { min-height: 100svh; display: flex; flex-direction: column; }
+.done-page .topbar { height: 75px; }
+.done-wrap { flex: 1; display: flex; flex-direction: column; }
+.done { padding: 40px var(--pad); display: flex; flex-direction: column; gap: 16px; }
+.done .t-body-lg br.desk { display: none; }
+.finish { flex: 1; display: flex; flex-direction: column; gap: 24px; padding-bottom: 35px; }
+.mark-area { flex: 1; min-height: 270px; display: flex; align-items: center; justify-content: center; padding: 32px 0; }
+.mark-area img { width: 199.6px; height: 206.3px; }
+.more { padding: 8px var(--pad) 33px; }   /* Figma "More" is fixed at 204, so the drawn bottom space is 33 */
+.more .t-title-lg { margin-bottom: 12px; }
+
+/* =================== desktop =================== */
+@media (min-width: 900px) {
+  :root { --pad: 80px; }
+  .t-display { font-size: 72px; line-height: 76px; }  /* web-display */
+
+  .topbar { height: 100px; padding: 32px var(--pad) 28px; }
+  .page-b3 .topbar { height: 96px; }
+
+  /* B1 */
+  .hero { padding: 104px var(--pad) 0; gap: 16px; }
+  .hero .lead { max-width: 720px; }
+  .cta { padding: 16px var(--pad) 0; }   /* 8 gap + 8 pad in Figma */
+  .cta .btn { width: auto; }
+  .rollouts { padding: 80px var(--pad); }
+  .rollouts .rule { display: none; }
+  .rollouts .content { margin-top: 0; gap: 64px; }
+  .rollouts .header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .rollouts .head { gap: 24px; }
+  .rollouts .head h2 { font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
+  .rollouts .head .t-intro { font-size: 20px; line-height: 32px; max-width: 720px; }
+  .rollouts .header > .link-arrow { display: inline-flex; }
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .player { border-radius: 16px; }
+  .videos .v-title { font-weight: 700; font-size: 20px; line-height: 24px; }
+
+  /* B3 */
+  .form-page { flex-direction: row; gap: 80px; padding: 64px var(--pad) 120px; }
+  .form-page .side { width: 480px; flex: none; display: flex; flex-direction: column; gap: 16px; }
+  .form-page .side h1 { font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
+  .form-page .intro { display: block; }
+  .form-fields { flex: 1; max-width: 720px; gap: 24px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .form-actions { display: flex; justify-content: flex-end; padding: 8px 0 0; }
+  .form-actions .btn { width: auto; }
+
+  /* B4 */
+  .done-page { position: relative; padding: 16px 0; }
+  .done-page .topbar { position: absolute; top: 38px; left: var(--pad); height: auto; padding: 0; }
+  .done-wrap { padding: 96px var(--pad) 80px; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .done { padding: 0; align-items: center; text-align: center; }
+  .done .t-body-lg br.mob { display: none; }
+  .finish { flex: none; display: contents; }
+  .mark-area { flex: none; min-height: 0; padding: 4px 0; }
+  .mark-area img { width: 304px; height: 314px; }
+  .more { width: 674px; max-width: 100%; padding: 0; }
+  .more .t-title-lg { margin-bottom: 14px; }
+  .more .row { padding: 15.5px 0; }   /* 58 per row incl. its rule, as in Figma */
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

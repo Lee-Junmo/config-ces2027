@@ -17,6 +17,10 @@
   --blue: #337bfa;
   --focus: #2c4b65;
   --shadow-dark: rgba(152, 164, 188, 0.26);
+  --blue-soft: #6ea0ff;
+  --accent-edge: var(--blue-soft);
+  --shadow-inset-sm: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px #fff;   /* White/shadow-inset-sm */
+  --shadow-raised-accent: 7px 7px 16px rgba(96, 113, 136, 0.42), -6px -6px 14px #fff;   /* White/shadow-raised-accent */
   --pad: 24px;
 }
 
@@ -89,8 +93,32 @@ img, svg { display: block; }
   box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px #ffffff;
 }
 .btn-accent { background: var(--blue); color: var(--text); }
-/* Primary action (one per screen): Config Blue, 56 high, 16px label. Boundary vs page 3.69:1, label 5.29:1. */
-.btn-primary { background: var(--blue); color: var(--text); height: 56px; padding: 0 32px; font-size: 16px; line-height: 24px; }
+/* Primary action (one per screen): Core Button accent-raised, 56 high, 16px label. Boundary vs page 3.69:1, label 5.29:1.
+   Depth = shadow-raised-accent + an accent-edge Config Relief ring. */
+.btn-primary { background: var(--blue); color: var(--text); height: 56px; padding: 0 32px; font-size: 16px; line-height: 24px; isolation: isolate; box-shadow: var(--shadow-raised-accent); }
+/* Config Relief ring, S stage (short side < 96): one 1px ring, accent-edge 90% top-left / 60% bottom-right, joined by 135° in the corners.
+   Same drawing as the shared bundle.css .cf-relief-edge::before (its inner ring is 0% at S), kept on ::before so the label can change ("Sending…"). */
+.btn-primary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: inherit; padding: 1px;
+  --corner: 16px;
+  --top-left: color-mix(in srgb, var(--accent-edge) 90%, transparent);
+  --bottom-right: color-mix(in srgb, var(--accent-edge) 60%, transparent);
+  --transition: linear-gradient(135deg, var(--top-left), var(--bottom-right));
+  background:
+    var(--transition) right top / var(--corner) var(--corner) no-repeat,
+    var(--transition) left bottom / var(--corner) var(--corner) no-repeat,
+    linear-gradient(var(--top-left), var(--top-left)) left top / calc(100% - var(--corner)) calc(100% - var(--corner)) no-repeat,
+    linear-gradient(var(--bottom-right), var(--bottom-right)) right bottom / calc(100% - var(--corner)) calc(100% - var(--corner)) no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* Pressed: blue-soft face + Config Blue state line, no ring, no shadow (Core Button accent-raised pressed). */
+.btn-primary:active { background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+.btn-primary:active::before, .btn-primary[disabled]::before { display: none; }
+.btn-primary:active::after { opacity: 0; }
 .btn-block { width: 100%; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -139,12 +167,14 @@ img, svg { display: block; }
 .field-error { margin: 0; font: 400 14px/20px 'Switzer', sans-serif; color: #b42318; }   /* 6.4:1 on paper */
 .field-help { margin: 0; font: 400 13px/20px 'Switzer', sans-serif; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }   /* web-caption, text-muted (Figma Helper) */
 .help-count { flex: none; font-variant-numeric: tabular-nums; }   /* live count up to the minimum, then gone */
-.field [aria-invalid="true"] { border-color: #b42318; box-shadow: inset 0 0 0 1px #b42318; }   /* 2px look, no layout shift */
+.field [aria-invalid="true"] { border-color: #b42318; box-shadow: inset 0 0 0 1px #b42318, var(--shadow-inset-sm); }   /* 2px look, no layout shift, well kept */
+/* Input / Textarea Depth=inset-line, like the Select: the 1px text-muted line (4.68:1) is the boundary, the well shadow inside is depth only. */
 .field input, .field textarea {
   width: 100%;
   font: 400 16px/26px 'Switzer', sans-serif; color: var(--text);
   background: var(--surface);
   border: 1px solid var(--muted); border-radius: 16px;
+  box-shadow: var(--shadow-inset-sm);
   outline: none;
 }
 .field input { height: 48px; padding: 0 12px 0 16px; }
@@ -159,7 +189,7 @@ img, svg { display: block; }
   width: 100%; height: 48px; padding: 0 12px 0 16px;
   font: 400 16px/26px 'Switzer', sans-serif; color: var(--text);
   background: var(--surface); border: 1px solid var(--muted); border-radius: 16px;
-  box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px #fff;   /* Figma Select Depth=inset-line: White/shadow-inset-sm inside the line */
+  box-shadow: var(--shadow-inset-sm);   /* Figma Select Depth=inset-line: White/shadow-inset-sm inside the line */
   cursor: pointer; outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .select-value { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -218,7 +248,7 @@ img, svg { display: block; }
 .form-fields { display: flex; flex-direction: column; gap: 20px; }
 .pair { display: flex; flex-direction: column; gap: 20px; }
 .form-error:empty { display: none; }
-.form-actions { padding: 12px 0 8px; display: flex; flex-direction: column; gap: 12px; }  /* 20 gap + 12 = 32, as in Figma (24 form pad + 8); note, 12, Send */
+.form-actions { padding: 12px 0 32px; display: flex; flex-direction: column; gap: 12px; }  /* 20 gap + 12 = 32, as in Figma (24 form pad + 8); note, 12, Send; 32 below so the Send shadow isn't cut (Figma Actions bottom 32) */
 .form-note { margin: 0; font: 400 13px/20px 'Switzer', sans-serif; color: var(--muted); }   /* web-caption, text-muted */
 .form-note a { color: var(--text); text-underline-offset: 2px; }
 .form-actions .btn { width: 100%; font-size: 20px; line-height: 24px; }   /* Figma B3 Send: Medium 20/24 (mobile and desktop) */

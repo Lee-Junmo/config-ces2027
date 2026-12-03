@@ -214,7 +214,7 @@ img, svg { display: block; }
 .videos .v-title { font-weight: 600; font-size: 14px; line-height: 20px; }
 
 .form-page { padding: 32px var(--pad) 0; display: flex; flex-direction: column; gap: 20px; }
-.form-page .intro { display: none; }
+.form-page .intro, .form-page .next { display: none; }   /* mobile: title and form only, as in Figma */
 .form-fields { display: flex; flex-direction: column; gap: 20px; }
 .pair { display: flex; flex-direction: column; gap: 20px; }
 .form-error:empty { display: none; }
@@ -266,13 +266,20 @@ img, svg { display: block; }
   .videos .v-title { font-weight: 700; font-size: 20px; line-height: 24px; }
 
   /* B3 */
-  .form-page { flex-direction: row; gap: 80px; padding: 64px var(--pad) 120px; }
-  .form-page .side { width: 480px; flex: none; display: flex; flex-direction: column; gap: 16px; }
+  .form-page { flex-direction: row; gap: 160px; padding: 64px var(--pad) 120px; }   /* side 520 | 160 | form 600, as in Figma */
+  .form-page .side { width: 520px; flex: none; display: flex; flex-direction: column; gap: 16px; }
   .form-page .side h1 { font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
   .form-page .intro { display: block; }
-  .form-fields { flex: 1; max-width: 720px; gap: 24px; }
+  .form-page .next { display: block; padding-top: 24px; }   /* 16 + 24 = 40 below the intro */
+  .next .t-title-lg { margin-bottom: 12px; }
+  .next-rows { border-top: 1px solid var(--rule); }
+  .next-row { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .next-t { font: 500 16px/24px 'Switzer', sans-serif; color: var(--text); }   /* web-label-lg */
+  .next-d { font: 400 13px/20px 'Switzer', sans-serif; color: var(--prose); }   /* web-caption, text-prose */
+  .form-fields { flex: 1; min-width: 0; gap: 24px; }   /* 600 at 1440 */
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .form-actions { flex-direction: row; justify-content: space-between; align-items: center; padding: 8px 0 0; }   /* note left, Send right, as in Figma */
+  .form-actions { align-items: flex-start; padding: 8px 0 0; }   /* Send on the left, the privacy note right under it, as in Figma */
+  .form-actions .form-note { order: 2; }
   .form-actions .btn { width: auto; flex: none; }
 
   /* B4 */

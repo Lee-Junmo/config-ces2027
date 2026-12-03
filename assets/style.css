@@ -207,7 +207,7 @@ img, svg { display: block; }
   .hero { padding: 104px var(--pad) 0; gap: 16px; }
   .hero .lead { max-width: 720px; }
   .cta { padding: 16px var(--pad) 0; }   /* 8 gap + 8 pad in Figma */
-  .cta .btn { width: auto; }
+  .cta .btn { width: auto; padding: 0 20.5px; font-size: 18px; line-height: 24px; }   /* Figma desktop B1: fixed 199 wide, 56 high, 18px label (158) -> 20.5 each side */
   .rollouts { padding: 80px var(--pad); }
   .rollouts .rule { display: none; }
   .rollouts .content { margin-top: 0; gap: 64px; }

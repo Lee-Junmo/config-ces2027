@@ -258,6 +258,7 @@ img, svg { display: block; }
 .done-wrap { flex: 1; display: flex; flex-direction: column; }
 .done { padding: 40px var(--pad); display: flex; flex-direction: column; gap: 16px; }
 .done .t-body-lg br.desk { display: none; }
+.done-text { display: flex; flex-direction: column; gap: 16px; }   /* body + "Wrong email? Fix it" (Figma Frame 4) */
 .sent-email { color: var(--text); font-weight: 500; overflow-wrap: anywhere; }   /* the address we'll write to, so a typo is caught */
 .fix-email { margin: 0; display: flex; }   /* flex: no line strut, so the link sits exactly 16 below the body */
 .fix-email .link-arrow { padding: 12px 0; margin: -12px 0; }   /* 44 touch height, drawn as a 20 line */
@@ -317,6 +318,7 @@ img, svg { display: block; }
   .done-page .topbar { position: absolute; top: 46px; left: var(--pad); height: auto; padding: 0; }
   .done-wrap { padding: 120px var(--pad) 80px; display: flex; flex-direction: column; align-items: center; gap: 32px; }
   .done { padding: 0; align-items: center; text-align: center; }
+  .done-text { align-items: flex-start; text-align: left; }   /* Figma Frame 4: the group is centred, the link starts at the body's left edge */
   .done .t-body-lg br.mob { display: none; }
   .finish { flex: none; display: contents; }
   .mark-area { flex: none; min-height: 0; padding: 4px 0; }
